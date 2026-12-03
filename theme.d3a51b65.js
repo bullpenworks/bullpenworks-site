@@ -2,6 +2,17 @@ window.jtReady=1;
 /* Arriving after the head's 3 s fallback took the js class off: stay out (the page is complete). */
 var jtOn=document.documentElement.classList.contains('js');
 /* Job Ticket: the site's one script, loaded with defer. Every page is complete without it. */
+/* The call stub: up once the hero's call is above the screen (on a short phone it starts below it) while
+   no call in <main> is on screen. Positions are read on scroll because an observer reports nothing when a
+   jump takes the hero's call from below the screen to above it. First, so a later part's error cannot
+   leave it down. */
+(function(){var s=document.querySelector('.stub'),cs=document.querySelectorAll('main a.call'),f;
+if(!jtOn||!s)return;
+if(!cs.length)return s.classList.add('up');
+function on(c){var r=c.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;}
+function check(){f=0;s.classList.toggle('up',cs[0].getBoundingClientRect().bottom<0&&![].some.call(cs,on));}
+function go(){f=f||requestAnimationFrame(check);}
+addEventListener('scroll',go,{passive:true});addEventListener('resize',go);go();})();
 /* The Menu tab (b) opens the phone drawer (n.open); widening past 980px closes it. The Trades tab (g, its
    button t): a press toggles its card (.open, aria-expanded follows); closed by a press or Escape under a
    mouse it stays shut (.shut) until the pointer leaves; Escape, a press anywhere outside or focus leaving
@@ -160,3 +171,4 @@ f.addEventListener('submit',function(e){e.preventDefault();
     var s=$('.sent-l');s.hidden=false;s.focus();
     (window.dataLayer=window.dataLayer||[]).push({event:'walkthrough_form_submit'});})
   .catch(function(){clearTimeout(t);fail.hidden=false;busy=b.disabled=false;fail.focus();});});})();
+
