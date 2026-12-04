@@ -422,25 +422,25 @@ details.qa[open] summary::after{background-size:100% 5px,5px 0}
 /* a little more than solid leading, so a descender ("plug") never touches an ascender under it */
 .finalband h2.sec{font-size:64px;line-height:1.12;color:var(--ink);padding:26px 0 22px}
 .finalband .f-phone{padding:0}
-.finalband .call{padding:18px 24px 16px}
-.finalband .call-l{font-size:22px}
-.finalband .call-n{font-size:88px}
+@media (min-width:981px){.finalband .call,.finalband .call-us{min-height:104px;padding:12px 24px;font-size:52px}}
 /* the stamp fills the open band between the perforation and the question, right of the wordmark */
 .finalband .booked{right:47px;top:58px;font-size:48px;transform:rotate(-7deg)}
 
-/* ---- buttons: the call bar and the dashed walkthrough ---- */
+/* ---- buttons: the two calls and the dashed walkthrough ---- */
 .btn{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 18px;text-decoration:none;
   text-align:center;font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:70%;font-weight:800;
   text-transform:uppercase;letter-spacing:.09em;font-size:17px}
 .btn-primary{background:var(--ink);color:var(--paper);border:2.5px solid var(--ink);box-shadow:6px 6px 0 var(--canary)}
 .btn-ghost{border:2px dashed var(--blue);color:var(--blue)}
-.btn-ghost:hover{background:rgba(30,36,112,.07);border-style:solid}
+.btn-ghost:hover,.call-us:hover{background:rgba(30,36,112,.07);border-style:solid}
 .ctarow{display:grid;gap:20px}
-.call{display:block;padding:13px 18px 12px;text-align:left;text-transform:none;letter-spacing:0}
-.call-l{display:block;font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:70%;font-weight:800;text-transform:uppercase;
-  letter-spacing:.06em;font-size:18px;line-height:1.2;color:var(--paper)}
-.call-n{display:block;font-family:Besley,Rockwell,Georgia,serif;font-weight:900;font-size:57px;line-height:1.04;
-  letter-spacing:-.02em;white-space:nowrap;color:var(--canary)}
+/* the demo and the office side by side, the demo first: each as wide as its words, the room left over
+   shared between them, and a gap wide enough that the demo's yellow shadow never touches the office */
+.calls{display:grid;grid-template-columns:auto auto;column-gap:20px}
+.call,.call-us{min-height:84px;padding:10px 14px;font-family:Besley,Rockwell,Georgia,serif;font-weight:900;font-size:36px;
+  line-height:1.05;letter-spacing:-.02em;text-transform:none}
+.call{color:var(--canary)}
+.call-us{border:2.5px solid var(--ink);color:var(--ink)}
 .walk{min-height:50px}
 /* a Markdown table drawn without a rate card scrolls in its own box */
 .tablewrap{overflow-x:auto}
@@ -528,7 +528,7 @@ details.qa[open] summary::after{background-size:100% 5px,5px 0}
 .lost-slip .back:hover{box-shadow:7px 7px 0 rgba(30,36,112,.32)}
 
 /* ---- the walkthrough request: one paper form in the job ticket's family, over a blue copy, on carbon;
-   the call button below it on a clipped strip. Its one yellow thing is the call number. ---- */
+   the call button below it on a clipped strip. Its one yellow thing is the demo button's words. ---- */
 .req-desk{overflow:hidden}
 .hero.req{padding-top:64px;padding-bottom:112px}
 .req-wrap{position:relative;max-width:880px;margin:0 auto;transform:rotate(-.5deg)}
@@ -566,7 +566,7 @@ details.qa[open] summary::after{background-size:100% 5px,5px 0}
 .pick:has(input:disabled){cursor:default}
 /* the one field people leave empty: off the page, never display:none (some robots skip those) */
 .hp{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
-/* the button: the call button's ink bar, on a blue shadow (the call number is the page's one yellow) */
+/* the button: the call button's ink bar, on a blue shadow (the demo button's words are the page's one yellow) */
 .send-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px}
 .request .send,.request .back{min-height:58px;padding:8px 28px 6px;font-size:19px;letter-spacing:.08em;cursor:pointer;
   box-shadow:5px 5px 0 rgba(30,36,112,.32)}
@@ -601,17 +601,17 @@ details.qa[open] summary::after{background-size:100% 5px,5px 0}
   .stub{display:block;position:fixed;z-index:9;left:0;right:0;bottom:0;
     filter:drop-shadow(0 -1px 1px rgba(8,10,45,.4)) drop-shadow(0 -5px 9px rgba(8,10,45,.3))}
   .js .stub:not(.up){transform:translateY(calc(100% + 16px));visibility:hidden}
-  .stub-p{padding:15px 14px calc(10px + env(safe-area-inset-bottom, 0px));box-shadow:none;
+  /* the two calls as on the ticket, side by side in a column at most 480px wide */
+  .stub-p{display:grid;grid-template-columns:auto auto;column-gap:14px;
+    padding:15px max(14px,50% - 240px) calc(10px + env(safe-area-inset-bottom, 0px));box-shadow:none;
     -webkit-mask:radial-gradient(circle at 50% 7px,#0000 2.5px,#000 3px) 0 0/13px 100% repeat-x;
     mask:radial-gradient(circle at 50% 7px,#0000 2.5px,#000 3px) 0 0/13px 100% repeat-x}
-  .stub-call{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:10px;max-width:480px;
-    min-height:44px;margin:0 auto;padding:6px 12px 5px;background:var(--ink);color:var(--paper);text-decoration:none;
-    box-shadow:4px 4px 0 var(--canary)}
-  .stub-l{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:70%;font-weight:800;text-transform:uppercase;
-    letter-spacing:.06em;font-size:13px;line-height:1.2}
-  .stub-n{font-family:Besley,Rockwell,Georgia,serif;font-weight:900;font-size:25px;line-height:1.1;letter-spacing:-.02em;
-    white-space:nowrap;color:var(--canary)}
-  :root{--stub-h:80px}
+  .stub-call,.stub-call-us{display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 10px;
+    border:2.5px solid var(--ink);text-decoration:none;text-align:center;font-family:Besley,Rockwell,Georgia,serif;
+    font-weight:900;font-size:19px;line-height:1.1;letter-spacing:-.02em}
+  .stub-call{background:var(--ink);color:var(--canary);box-shadow:4px 4px 0 var(--canary)}
+  .stub-call-us{color:var(--ink)}
+  :root{--stub-h:69px}
   :root:has(.stub){scroll-padding-bottom:calc(var(--stub-h) + env(safe-area-inset-bottom, 0px))}
   .stub~.foot{padding-bottom:calc(30px + var(--stub-h) + env(safe-area-inset-bottom, 0px))}
 }
@@ -916,8 +916,8 @@ details.qa[open] summary::after{background-size:100% 5px,5px 0}
   .rush.long .wrap{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
   .rush.long h2.sec{font-size:62px}
   .figure.long{font-size:56px}
-  /* the number fits its bar in the plain ticket's side column */
-  .solo .call-n{font-size:52px}
+  /* the two calls fit the plain ticket's side column */
+  .solo .call,.solo .call-us{font-size:30px}
 }
 
 /* ---- narrower screens ---- */
@@ -936,9 +936,8 @@ details.qa[open] summary::after{background-size:100% 5px,5px 0}
   /* the hero ticket is too narrow beside its wordmark: the stamp drops below it, right of the serial */
   .booked{right:17px;top:119px;font-size:44px;transform:rotate(-7deg)}
   .slip .headline{font-size:50px;line-height:60px;background:repeating-linear-gradient(transparent 0 52px,rgba(30,36,112,.42) 52px 53.5px,transparent 53.5px 60px)}
-  .call-n{font-size:46px}
+  .call,.call-us{min-height:72px;font-size:25px}
   .math h2.sec,.how h2.sec,.why h2.sec,.rates h2.sec{font-size:72px}
-  .finalband .call-n{font-size:68px}
   .figure{font-size:52px}
   .rush .wrap{grid-template-columns:minmax(0,1fr)}
   .job-g{grid-template-columns:minmax(0,1fr) 400px;column-gap:36px}
@@ -1051,9 +1050,8 @@ details.qa[open] summary::after{background-size:100% 5px,5px 0}
   .trades{font-size:15.5px}
   /* every ticket's stamp: right of the wordmark, across the header's rule, above the first words */
   .booked,.finalband .booked,.solo .booked{right:19px;top:47px;font-size:40px;border-width:4px;padding:1px 9px 0;transform:rotate(-9deg)}
-  .call{padding:11px 12px 10px}
-  .call-l{font-size:15px;letter-spacing:.04em}
-  .call-n{font-size:36px}
+  .calls{column-gap:14px}
+  .call,.call-us{min-height:60px;padding:6px 10px;font-size:21px}
   .walk{font-size:15.5px}
 
   .math h2.sec,.how h2.sec,.why h2.sec,.faq h2.sec,.rates h2.sec{font-size:46px;line-height:.98}
@@ -1167,9 +1165,6 @@ details.qa[open] summary::after{background-size:100% 5px,5px 0}
   .finalband .perf{margin:0 -18px}
   /* the question starts lower, where the hero's words start, leaving the stamp its band of paper */
   .finalband h2.sec{font-size:35px;padding:45px 0 16px}
-  .finalband .call{padding:11px 12px 10px}
-  .finalband .call-l{font-size:15px}
-  .finalband .call-n{font-size:36px}
 
   .foot{padding:22px 0 30px}
   .foot,.foot p{font-size:15.5px}
@@ -1262,11 +1257,15 @@ details.qa[open] summary::after{background-size:100% 5px,5px 0}
   .request .received{top:72px;font-size:min(20px,calc((100vw - 236px) / 5));transform:rotate(-5deg)}
   .req .request h1{margin-top:30px}
 }
-/* ---- small phones: the number and the typed kicker step down so both still fit their lines ---- */
+/* ---- small phones: the two calls and the typed kicker step down so they still fit their lines ---- */
 @media screen and (max-width:380px){
   .rows .hand{font-size:25px}
   .rows li{grid-template-columns:1.4fr 1fr}
-  .call-n,.finalband .call-n{font-size:calc((100vw - 100px) / 8)}
+  /* Besley 900 sets the two labels 11.6 times the font size wide together; the other 126px of the width
+     are the page and ticket margins, the paddings, the borders, the gap and 6px to spare */
+  .call,.call-us{padding-left:7px;padding-right:7px;font-size:calc((100vw - 126px) / 11.6)}
+  /* the stub's pair the same way: its 28px of side padding, the paddings, borders and gap, and 4px to spare */
+  .stub-call,.stub-call-us{font-size:min(19px,calc((100vw - 96px) / 11.6))}
   .slip .kicker{font-size:12px}
   /* the walkthrough form's button keeps its words on one line */
   .request .send{font-size:15.5px;letter-spacing:.05em}
@@ -1324,9 +1323,6 @@ details.qa[open] summary::after{background-size:100% 5px,5px 0}
   .faq-g{display:block}
   .faq-l{position:static}
   .pad{display:none}
-  /* the call number at one size wherever the bar is, so the widest (the final band's) fits the sheet */
-  .call .call-l{font-size:11.5px;letter-spacing:.05em}
-  .call .call-n{font-size:29px;line-height:1.05}
   .wrap{max-width:none;padding:0}
   header.top{border-bottom:3px double #000;box-shadow:none}
   header.top nav,.navburger,.hole,.perf,.pin,.clip,.cp,.booked,.status,.t-head,.solo .f>.lab,.rc-h,.stub{display:none}
@@ -1347,9 +1343,9 @@ details.qa[open] summary::after{background-size:100% 5px,5px 0}
   .hero.solo h1{font-size:34px;line-height:1;white-space:nowrap;margin:0 0 16px}
   .solo .job-g>.sub{padding:0;font-size:12px;line-height:1.45}
   .solo .ctarow{gap:6px}
-  .call,.btn-primary{border:2px solid #000;box-shadow:3px 3px 0 #000!important;padding:6px 11px 5px}
-  .call-l,.solo .call-l{color:#000;font-size:11.5px;letter-spacing:.05em}
-  .call-n,.solo .call-n{color:#000;font-size:29px;line-height:1.05}
+  .btn-primary{border:2px solid #000;box-shadow:3px 3px 0 #000!important;padding:6px 11px 5px}
+  .calls{column-gap:12px}
+  .call,.call-us{min-height:0;border:2px solid #000;padding:7px 9px 6px;font-size:16px}
   .btn-ghost,.walk{min-height:0;border:1.5px dashed #000;color:#000;padding:6px 8px 5px;font-size:11.5px}
 
   /* the sheet: no paper, no props; headings over a double rule */

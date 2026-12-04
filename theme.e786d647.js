@@ -6,7 +6,7 @@ var jtOn=document.documentElement.classList.contains('js');
    no call in <main> is on screen. Positions are read on scroll because an observer reports nothing when a
    jump takes the hero's call from below the screen to above it. First, so a later part's error cannot
    leave it down. */
-(function(){var s=document.querySelector('.stub'),cs=document.querySelectorAll('main a.call'),f;
+(function(){var s=document.querySelector('.stub'),cs=document.querySelectorAll('main .calls'),f;
 if(!jtOn||!s)return;
 if(!cs.length)return s.classList.add('up');
 function on(c){var r=c.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;}
