@@ -1,0 +1,16 @@
+# Bullpen Works
+
+> Automated answering service for skilled trades. We answer overflow and after-hours calls, book routine jobs and route urgent calls to your team. Back-office automation is quoted for your shop.
+
+## Services and pricing
+
+- [Answering service overview and sample calls](https://bullpenworks.com/)
+- [Back-office automations and workflow examples](https://bullpenworks.com/automations)
+- [Pricing, setup fees and monthly call allowances](https://bullpenworks.com/pricing)
+- [Missed call ROI calculator and assumptions](https://bullpenworks.com/roi)
+
+## Calls by trade
+
+- [HVAC tune-ups and no-heat calls](https://bullpenworks.com/hvac)
+- [Plumbing calls about dripping faucets and burst pipes](https://bullpenworks.com/plumbing)
+- [Electrical calls to book estimate visits for panel upgrades and EV chargers](https://bullpenworks.com/electrical)
